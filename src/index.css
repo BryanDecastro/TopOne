@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #0b0b0d;
+  --color-ink-2: #121215;
+  --color-panel: #202024;
+  --color-panel-2: #18181b;
+  --color-line: #2c2c31;
+  --color-accent: #d71920;
+  --color-accent-hover: #b8141a;
+  --color-accent-soft: #ff4d55;
+  --color-silver: #c9cdd2;
+  --color-muted: #a3a7ae;
+  --color-wa: #25d366;
+
+  --font-display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-ink text-white font-sans antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  img {
+    max-width: 100%;
+  }
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+@utility display {
+  @apply font-display font-extrabold uppercase italic leading-[0.92] tracking-tight;
+}
+@utility metal-text {
+  background: linear-gradient(180deg, #ffffff 0%, #e5e7ea 45%, #9ea3aa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-md px-6 text-[0.95rem] font-semibold transition duration-200 select-none;
+}
+@utility btn-primary {
+  @apply btn bg-accent text-white shadow-[0_10px_30px_-10px_rgba(215,25,32,0.8)] hover:bg-accent-hover active:translate-y-px;
+}
+@utility btn-outline {
+  @apply btn border border-white/70 text-white hover:border-white hover:bg-white/10 active:translate-y-px;
+}
+@utility card {
+  @apply rounded-xl border border-line bg-gradient-to-b from-panel to-panel-2;
+}
+@utility field {
+  @apply w-full rounded-md border border-line bg-ink-2 px-4 py-3 text-[0.95rem] text-white placeholder:text-muted/70 transition focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-silver;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
