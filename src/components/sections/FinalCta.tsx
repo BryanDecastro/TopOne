@@ -12,21 +12,24 @@ export function FinalCta() {
   return (
     <section aria-labelledby="cta-title" className="relative isolate overflow-hidden border-y border-accent/30 bg-[radial-gradient(ellipse_at_75%_50%,#2a0507_0%,#0b0b0d_70%)]">
       {business.images.cta ? (
-        // Natural proportions anchored right (no zoom); the left edge fades into the background.
-        <img
-          src={business.images.cta}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          width={1344}
-          height={576}
-          className="absolute inset-y-0 right-0 -z-10 h-full w-auto max-w-none [mask-image:linear-gradient(to_right,transparent,black_35%)]"
-        />
+        // Phones/tablets: the photo is a full-width strip above the text (nothing on top of it).
+        // Desktop: natural proportions anchored right, left edge fading into the background.
+        <div className="relative aspect-[16/9] w-full [mask-image:linear-gradient(to_bottom,black_65%,transparent)] lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:aspect-auto lg:w-auto lg:[mask-image:linear-gradient(to_right,transparent,black_35%)]">
+          <img
+            src={business.images.cta}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            width={1344}
+            height={576}
+            className="h-full w-full object-cover object-[80%_center] lg:w-auto lg:max-w-none"
+          />
+        </div>
       ) : (
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#5c070b] via-[#8f0f15] to-[#3a0507]" />
       )}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0b0d] via-[#0b0b0d]/70 to-transparent max-lg:via-[#0b0b0d]/85" />
-      <Reveal className="container-x flex flex-col items-start gap-8 py-16 sm:py-20 lg:flex-row lg:items-center lg:justify-between">
+      <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#0b0b0d] via-[#0b0b0d]/70 to-transparent lg:block" />
+      <Reveal className="container-x flex flex-col items-start gap-8 pb-16 pt-2 sm:pb-20 lg:py-20 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h2 id="cta-title" className="display text-4xl sm:text-5xl">{t.cta.title}</h2>
           <p className="mt-3 text-lg text-white/85">{t.cta.text}</p>

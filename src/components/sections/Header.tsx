@@ -30,6 +30,28 @@ function LanguageSelect({ id }: { id: string }) {
   );
 }
 
+/** Compact one-tap EN | PT | ES switch shown in the mobile header bar. */
+function LanguageToggle() {
+  const { locale, setLocale, t } = useI18n();
+  return (
+    <div role="group" aria-label={t.nav.language} className="flex h-11 items-center rounded-md border border-line bg-ink-2/80 p-1">
+      {locales.map((l) => (
+        <button
+          key={l}
+          type="button"
+          lang={l}
+          aria-pressed={locale === l}
+          title={dictionaries[l].meta.langName}
+          onClick={() => setLocale(l)}
+          className={`h-full min-w-9 rounded px-2 text-xs font-semibold uppercase transition-colors ${locale === l ? 'bg-accent text-white' : 'text-silver hover:text-white'}`}
+        >
+          {l}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function Header() {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
@@ -107,10 +129,12 @@ export function Header() {
           </a>
         </div>
 
+        <div className="flex items-center gap-2 lg:hidden">
+        <LanguageToggle />
         <button
           ref={toggleRef}
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-line text-white lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-line text-white"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
@@ -118,6 +142,7 @@ export function Header() {
         >
           {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
         </button>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -143,9 +168,8 @@ export function Header() {
                   {l.label}
                 </a>
               ))}
-              <div className="mt-4 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center">
-                <LanguageSelect id="lang-mobile" />
-                <a href="#contact" onClick={() => setOpen(false)} className="btn-primary flex-1">
+              <div className="mt-4 border-t border-line pt-5">
+                <a href="#contact" onClick={() => setOpen(false)} className="btn-primary w-full">
                   <CalendarCheck className="h-5 w-5" aria-hidden="true" />
                   {t.nav.book}
                 </a>

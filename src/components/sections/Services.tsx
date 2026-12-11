@@ -55,14 +55,17 @@ function CategoryBlock({ category, title, text, image, art, reverse }: { categor
   if (services.length === 0) return null;
   return (
     <div role="group" aria-labelledby={headingId}>
-      <Reveal className={`card relative mb-6 flex min-h-[240px] items-end overflow-hidden sm:min-h-[300px] ${reverse ? 'sm:justify-end sm:text-right' : ''}`}>
-        {image ? (
-          <img src={image} alt="" loading="lazy" decoding="async" width={1200} height={600} className="absolute inset-0 h-full w-full object-cover" />
-        ) : (
-          art
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent" />
-        <div className="relative flex max-w-lg flex-col p-6 sm:p-10">
+      {/* Phones: photo on top, uncovered, text below. sm+: text overlaid on the photo. */}
+      <Reveal className={`card relative mb-6 flex flex-col overflow-hidden sm:min-h-[300px] sm:flex-row sm:items-end ${reverse ? 'sm:justify-end sm:text-right' : ''}`}>
+        <div className="relative aspect-[16/10] w-full sm:absolute sm:inset-0 sm:aspect-auto">
+          {image ? (
+            <img src={image} alt="" loading="lazy" decoding="async" width={1200} height={600} className="absolute inset-0 h-full w-full object-cover" />
+          ) : (
+            art
+          )}
+          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-panel to-transparent sm:inset-0 sm:h-auto sm:from-ink sm:via-ink/50" />
+        </div>
+        <div className="relative flex max-w-lg flex-col px-6 pb-7 pt-2 sm:p-10">
           <span aria-hidden="true" className={`mb-3 block h-1 w-14 -skew-x-12 bg-accent ${reverse ? 'sm:ml-auto' : ''}`} />
           <h3 id={headingId} className="display text-4xl sm:text-5xl">
             <span className="metal-text pr-1">{title}</span>
