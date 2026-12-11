@@ -142,7 +142,7 @@ export interface BusinessConfig {
 export const business: BusinessConfig = {
   name: 'TOP ONE Car Service',
   shortName: 'TOP ONE',
-  siteUrl: '',
+  siteUrl: 'https://topone.vercel.app',
 
   logo: { src: '', alt: 'TOP ONE Car Service logo' },
 
@@ -217,7 +217,7 @@ export const business: BusinessConfig = {
     after: '/media/after.webp',
     beforeAfterIsDemo: true,
     cta: '/media/cta.webp',
-    og: '/media/hero.jpg', // used once siteUrl is set
+    og: '/media/hero.jpg',
   },
 
   instagramGallery: [
