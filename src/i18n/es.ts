@@ -4,6 +4,9 @@ const es: Dictionary = {
   meta: {
     langName: 'Español',
     skip: 'Saltar al contenido principal',
+    title: 'Mecánica, Mantenimiento y Detallado de Autos',
+    inCity: 'en {city}',
+    description: 'Mecánica, mantenimiento y detallado de autos en un solo lugar: diagnóstico, frenos, cambio de aceite, suspensión, limpieza interior y exterior, pulido y protección de pintura. Pide tu cotización por WhatsApp.',
   },
   nav: {
     home: 'Inicio',

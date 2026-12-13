@@ -54,7 +54,7 @@ export function Hero() {
       <div className="absolute inset-0 -z-10">
         {business.images.hero ? (
           <>
-            <img src={business.images.hero} alt="" width={1600} height={896} className="h-full w-full object-cover object-[70%_center]" fetchPriority="high" decoding="async" />
+            <img src={business.images.hero} alt="" width={1600} height={896} className="h-full w-full object-cover object-[70%_center]" {...{ fetchpriority: 'high' }} decoding="async" />
             {(business.images.heroVideo || business.images.heroVideoWebm) && <HeroVideo />}
           </>
         ) : (

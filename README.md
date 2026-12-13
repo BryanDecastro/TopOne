@@ -64,14 +64,16 @@ To swap in your own video: drop the files in `public/media/` and update `images.
 ## Translations — `src/i18n/`
 
 `en.ts` (default), `pt.ts`, `es.ts`. TypeScript enforces that every language has every key.
-The chosen language is remembered (localStorage) and can be forced with `?lang=pt` / `?lang=es`.
+Each language has its own page for search engines: `/` (English), `/pt/` and `/es/`. Switching language updates the address; the choice is remembered (localStorage) and `?lang=pt` / `?lang=es` links still work (they redirect to the language page).
 Service names live under `services.items[id]`; a custom service can instead use `label` in the config.
 
 ## Project structure
 
 ```
-index.html                     # <!--SEO--> placeholder filled at build time
-vite.config.ts                 # SEO plugin: meta/OG/JSON-LD, robots.txt, sitemap.xml
+index.html                     # <!--SEO--> placeholder filled at build time (per language)
+vite.config.ts                 # build config (fills SEO tags in dev only)
+scripts/prerender.mjs          # writes /, /pt/, /es/ as full HTML + robots.txt + sitemap.xml
+src/entry-server.tsx           # server renderer used by the prerender step
 public/favicon.svg
 src/
   config/business.ts           # ← all business data
@@ -94,7 +96,7 @@ src/
 - Quote form → validated → formatted WhatsApp message (`wa.me`), nothing stored
 - Accessibility: skip link, landmarks, labelled controls, visible focus, `aria-live` status, reduced-motion support (Framer `MotionConfig` + CSS)
 - Performance: self-hosted fonts, no external images by default, lazy images and map iframe, split vendor chunks
-- SEO: static title/description/OG/Twitter tags and AutoRepair JSON-LD containing only configured data
+- SEO: pre-rendered HTML per language with its own title, description, canonical and hreflang links; OG/Twitter tags; AutoRepair JSON-LD containing only configured data; sitemap with language alternates. Fill `address.city` and the title gains "in {city}"
 
 ## Deploy
 

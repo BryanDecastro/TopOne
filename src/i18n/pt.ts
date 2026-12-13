@@ -4,6 +4,9 @@ const pt: Dictionary = {
   meta: {
     langName: 'Português',
     skip: 'Pular para o conteúdo principal',
+    title: 'Mecânica, Manutenção e Estética Automotiva',
+    inCity: 'em {city}',
+    description: 'Mecânica, manutenção e estética automotiva em um só lugar: diagnóstico, freios, troca de óleo, suspensão, limpeza interna e externa, polimento e proteção de pintura. Peça seu orçamento pelo WhatsApp.',
   },
   nav: {
     home: 'Início',

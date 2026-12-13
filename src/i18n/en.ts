@@ -2,6 +2,9 @@ const en = {
   meta: {
     langName: 'English',
     skip: 'Skip to main content',
+    title: 'Auto Repair, Maintenance & Detailing',
+    inCity: 'in {city}',
+    description: 'Auto repair, maintenance and car detailing in one place: diagnostics, brakes, oil change, suspension, interior and exterior detailing, polishing and paint protection. Get a quote on WhatsApp.',
   },
   nav: {
     home: 'Home',

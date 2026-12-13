@@ -5,21 +5,21 @@
  */
 import { business, enabledServices, hasAddress, hasHours, hasPhone } from '../config/business';
 import en from '../i18n/en';
+import type { Locale } from '../config/business';
+import { seoDescription, seoTitle } from './seoText';
 import { SCHEMA_DAYS } from './hours';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const abs = (path: string) => (!path ? '' : /^https?:\/\//.test(path) ? path : business.siteUrl ? `${business.siteUrl}${path.startsWith('/') ? '' : '/'}${path}` : '');
 
-export const seoTitle = `${business.name} | Auto Repair, Maintenance & Detailing`;
-export const seoDescription = `${business.name}: ${en.hero.subtitle} Diagnostics, brakes, maintenance, interior & exterior detailing, polishing and paint protection. Request a quote online.`;
 
-export function buildJsonLd() {
+export function buildJsonLd(locale: Locale = 'en') {
   const a = business.address;
   const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'AutoRepair',
     name: business.name,
-    description: en.hero.subtitle,
+    description: seoDescription(locale),
     sameAs: [business.social.instagram.url, business.social.facebook, business.social.tiktok, business.social.youtube].filter(Boolean),
   };
   if (business.siteUrl) data.url = business.siteUrl;
@@ -66,26 +66,51 @@ export function buildJsonLd() {
   return data;
 }
 
-export function buildHeadTags() {
+const LOCALES: Locale[] = ['en', 'pt', 'es'];
+const HREFLANG: Record<Locale, string> = { en: 'en', pt: 'pt-BR', es: 'es' };
+const OG_LOCALE: Record<Locale, string> = { en: 'en_US', pt: 'pt_BR', es: 'es_ES' };
+export const HTML_LANG = HREFLANG;
+export const localePath = (l: Locale) => (l === 'en' ? '/' : `/${l}/`);
+const pageUrl = (l: Locale) => (business.siteUrl ? `${business.siteUrl}${localePath(l)}` : '');
+
+export function buildHeadTags(locale: Locale = 'en') {
   const og = abs(business.images.og);
+  const title = seoTitle(locale);
+  const description = seoDescription(locale);
   const tags = [
-    `<title>${esc(seoTitle)}</title>`,
-    `<meta name="description" content="${esc(seoDescription)}" />`,
+    `<title>${esc(title)}</title>`,
+    `<meta name="description" content="${esc(description)}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${esc(business.name)}" />`,
-    `<meta property="og:title" content="${esc(seoTitle)}" />`,
-    `<meta property="og:description" content="${esc(seoDescription)}" />`,
-    `<meta property="og:locale" content="en_US" />`,
-    `<meta property="og:locale:alternate" content="pt_BR" />`,
-    `<meta property="og:locale:alternate" content="es_ES" />`,
+    `<meta property="og:title" content="${esc(title)}" />`,
+    `<meta property="og:description" content="${esc(description)}" />`,
+    `<meta property="og:locale" content="${OG_LOCALE[locale]}" />`,
+    ...LOCALES.filter((l) => l !== locale).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}" />`),
     `<meta name="twitter:card" content="${og ? 'summary_large_image' : 'summary'}" />`,
-    `<meta name="twitter:title" content="${esc(seoTitle)}" />`,
-    `<meta name="twitter:description" content="${esc(seoDescription)}" />`,
+    `<meta name="twitter:title" content="${esc(title)}" />`,
+    `<meta name="twitter:description" content="${esc(description)}" />`,
   ];
   if (business.siteUrl) {
-    tags.push(`<link rel="canonical" href="${business.siteUrl}/" />`, `<meta property="og:url" content="${business.siteUrl}/" />`);
+    tags.push(`<link rel="canonical" href="${pageUrl(locale)}" />`, `<meta property="og:url" content="${pageUrl(locale)}" />`);
+    // Tell search engines the three pages are the same content in different languages.
+    for (const l of LOCALES) tags.push(`<link rel="alternate" hreflang="${HREFLANG[l]}" href="${pageUrl(l)}" />`);
+    tags.push(`<link rel="alternate" hreflang="x-default" href="${pageUrl('en')}" />`);
   }
   if (og) tags.push(`<meta property="og:image" content="${og}" />`, `<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`, `<meta name="twitter:image" content="${og}" />`);
-  tags.push(`<script type="application/ld+json">${JSON.stringify(buildJsonLd()).replace(/</g, '\u003c')}</script>`);
+  if (business.images.hero) tags.push(`<link rel="preload" as="image" href="${business.images.hero}" fetchpriority="high" />`);
+  tags.push(`<script type="application/ld+json">${JSON.stringify(buildJsonLd(locale)).replace(/</g, '\\u003c')}</script>`);
   return tags.join('\n    ');
+}
+
+export function buildRobots() {
+  return `User-agent: *\nAllow: /\n${business.siteUrl ? `\nSitemap: ${business.siteUrl}/sitemap.xml\n` : ''}`;
+}
+
+export function buildSitemap() {
+  if (!business.siteUrl) return '';
+  const alternates = LOCALES.map((l) => `    <xhtml:link rel="alternate" hreflang="${HREFLANG[l]}" href="${pageUrl(l)}" />`)
+    .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl('en')}" />`)
+    .join('\n');
+  const urls = LOCALES.map((l) => `  <url>\n    <loc>${pageUrl(l)}</loc>\n${alternates}\n    <changefreq>monthly</changefreq>\n    <priority>${l === 'en' ? '1.0' : '0.9'}</priority>\n  </url>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
 }
