@@ -85,7 +85,7 @@ export function buildHeadTags() {
   if (business.siteUrl) {
     tags.push(`<link rel="canonical" href="${business.siteUrl}/" />`, `<meta property="og:url" content="${business.siteUrl}/" />`);
   }
-  if (og) tags.push(`<meta property="og:image" content="${og}" />`, `<meta name="twitter:image" content="${og}" />`);
+  if (og) tags.push(`<meta property="og:image" content="${og}" />`, `<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`, `<meta name="twitter:image" content="${og}" />`);
   tags.push(`<script type="application/ld+json">${JSON.stringify(buildJsonLd()).replace(/</g, '\u003c')}</script>`);
   return tags.join('\n    ');
 }

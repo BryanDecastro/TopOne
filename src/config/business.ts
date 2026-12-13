@@ -132,7 +132,7 @@ export interface BusinessConfig {
     beforeAfterIsDemo: boolean;
     /** Background of the final call-to-action banner. Empty → red gradient. */
     cta: string;
-    /** Social share image, ideally 1200×630 JPG/PNG. Empty → no og:image tag. */
+    /** Social share image, 1200×630 JPG/PNG (the og:image size tags assume this). Empty → no og:image tag. */
     og: string;
   };
   /** Up to 6 images downloaded from the owner's own Instagram posts. Missing slots show branded tiles. */
@@ -217,7 +217,7 @@ export const business: BusinessConfig = {
     after: '/media/after.webp',
     beforeAfterIsDemo: true,
     cta: '/media/cta.webp',
-    og: '/media/hero.jpg',
+    og: '/media/og.jpg',
   },
 
   instagramGallery: [
