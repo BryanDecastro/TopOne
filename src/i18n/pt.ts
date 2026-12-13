@@ -7,6 +7,7 @@ const pt: Dictionary = {
   },
   nav: {
     home: 'Início',
+    about: 'Sobre',
     services: 'Serviços',
     detailing: 'Estética',
     reviews: 'Avaliações',
@@ -158,6 +159,20 @@ const pt: Dictionary = {
   floating: {
     whatsapp: 'Fale conosco no WhatsApp',
     instagram: 'Fale conosco no Instagram',
+  },
+  about: {
+    heading: 'Sobre Nós',
+    title: 'Mecânica e estética, do jeito certo.',
+    p1: 'A TOP ONE Car Service reúne mecânica, manutenção e estética automotiva em um só lugar, para que tudo o que o seu carro precisa fique com uma equipe de confiança.',
+    p2: 'Explicamos o que o seu carro precisa em palavras simples, e você fala direto com a gente pelo WhatsApp ou Instagram — antes, durante e depois do serviço.',
+    values: [
+      { title: 'Tudo em um só lugar', text: 'Mecânica, manutenção e estética sem rodar de oficina em oficina.' },
+      { title: 'Comunicação clara', text: 'Respostas diretas sobre o que o seu carro realmente precisa.' },
+      { title: 'Cuidado em cada detalhe', text: 'Cada carro recebe a atenção que daríamos ao nosso.' },
+      { title: 'Fale direto com a gente', text: 'Respostas rápidas pelo WhatsApp e Instagram.' },
+    ],
+    cta: 'Fale com a gente',
+    photoAlt: 'Oficina da TOP ONE Car Service',
   },
   common: {
     newTab: '(abre em nova aba)',

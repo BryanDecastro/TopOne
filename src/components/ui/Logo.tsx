@@ -16,7 +16,7 @@ export function Logo({ className = '', compact = false }: { className?: string; 
   }
   return (
     <span className={`inline-flex flex-col items-center leading-none select-none ${className}`} aria-label={business.name} role="img">
-      <svg viewBox="0 0 200 22" className={compact ? 'h-3 w-32' : 'h-3.5 w-36 sm:w-40'} aria-hidden="true">
+      <svg viewBox="0 0 200 22" className={compact ? 'h-3 w-28 min-[400px]:w-32' : 'h-3.5 w-36 sm:w-40'} aria-hidden="true">
         <path d="M14 20 C40 4 120 -2 184 14" fill="none" stroke="url(#lg-swoosh)" strokeWidth="2.4" strokeLinecap="round" />
         <defs>
           <linearGradient id="lg-swoosh" x1="0" x2="1">
@@ -26,7 +26,7 @@ export function Logo({ className = '', compact = false }: { className?: string; 
           </linearGradient>
         </defs>
       </svg>
-      <span className={`display -mt-0.5 ${compact ? 'text-[1.7rem]' : 'text-[1.85rem] sm:text-[2.1rem]'}`}>
+      <span className={`display -mt-0.5 ${compact ? 'text-[1.5rem] min-[400px]:text-[1.7rem]' : 'text-[1.85rem] sm:text-[2.1rem]'}`}>
         <span className="metal-text pr-1">TOP</span>
         <span className="text-accent">ONE</span>
       </span>

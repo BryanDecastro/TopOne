@@ -5,6 +5,7 @@ const en = {
   },
   nav: {
     home: 'Home',
+    about: 'About',
     services: 'Services',
     detailing: 'Detailing',
     reviews: 'Reviews',
@@ -156,6 +157,20 @@ const en = {
   floating: {
     whatsapp: 'Chat with us on WhatsApp',
     instagram: 'Message us on Instagram',
+  },
+  about: {
+    heading: 'About Us',
+    title: 'Mechanics and detailing, done right.',
+    p1: 'TOP ONE Car Service brings auto repair, maintenance and detailing together in one place, so everything your car needs is handled by one team you can trust.',
+    p2: 'We explain what your car needs in plain words, and you can talk to us directly on WhatsApp or Instagram — before, during and after the service.',
+    values: [
+      { title: 'All in one place', text: 'Repair, maintenance and detailing without running from shop to shop.' },
+      { title: 'Clear communication', text: 'Straight answers about what your car really needs.' },
+      { title: 'Care in every detail', text: 'Every car gets the attention we would give our own.' },
+      { title: 'Talk to us directly', text: 'Quick answers on WhatsApp and Instagram.' },
+    ],
+    cta: 'Talk to us',
+    photoAlt: 'TOP ONE Car Service workshop',
   },
   common: {
     newTab: '(opens in a new tab)',

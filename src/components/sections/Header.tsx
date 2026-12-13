@@ -2,11 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CalendarCheck, Globe, Menu, X } from 'lucide-react';
 import { Logo } from '../ui/Logo';
+import { InstagramIcon } from '../ui/BrandIcons';
+import { ExternalLink } from '../ui/ExternalLink';
+import { business } from '../../config/business';
 import { locales, useI18n, dictionaries } from '../../i18n';
 import { useScrollSpy } from '../../lib/useScrollSpy';
 import type { Locale } from '../../config/business';
 
-const SECTIONS = ['home', 'services', 'detailing', 'reviews', 'contact'] as const;
+const SECTIONS = ['home', 'services', 'detailing', 'about', 'reviews', 'contact'] as const;
 
 function LanguageSelect({ id }: { id: string }) {
   const { locale, setLocale, t } = useI18n();
@@ -43,7 +46,7 @@ function LanguageToggle() {
           aria-pressed={locale === l}
           title={dictionaries[l].meta.langName}
           onClick={() => setLocale(l)}
-          className={`h-full min-w-9 rounded px-2 text-xs font-semibold uppercase transition-colors ${locale === l ? 'bg-accent text-white' : 'text-silver hover:text-white'}`}
+          className={`h-full min-w-8 rounded px-1.5 text-xs sm:min-w-9 sm:px-2 font-semibold uppercase transition-colors ${locale === l ? 'bg-accent text-white' : 'text-silver hover:text-white'}`}
         >
           {l}
         </button>
@@ -96,7 +99,7 @@ export function Header() {
         scrolled || open ? 'border-b border-white/5 bg-ink/85 backdrop-blur-xl' : 'bg-gradient-to-b from-ink/80 to-transparent'
       }`}
     >
-      <div className="container-x flex h-[4.75rem] items-center justify-between gap-4">
+      <div className="container-x flex h-[4.75rem] items-center justify-between gap-2 sm:gap-4">
         <a href="#home" className="shrink-0" onClick={() => setOpen(false)}>
           <Logo compact />
         </a>
@@ -122,6 +125,7 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <InstagramButton />
           <LanguageSelect id="lang-desktop" />
           <a href="#contact" className="btn-primary min-h-11 px-5">
             <CalendarCheck className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -129,12 +133,13 @@ export function Header() {
           </a>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden">
+        <InstagramButton />
         <LanguageToggle />
         <button
           ref={toggleRef}
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-line text-white"
+          className="inline-flex h-11 w-10 items-center justify-center rounded-md border border-line text-white sm:w-11"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
@@ -179,5 +184,20 @@ export function Header() {
         )}
       </AnimatePresence>
     </header>
+  );
+}
+
+/** Round Instagram button in the header bar (desktop and mobile). */
+function InstagramButton() {
+  const ig = business.social.instagram;
+  return (
+    <ExternalLink
+      href={ig.url}
+      aria-label={`Instagram @${ig.handle}`}
+      title={`@${ig.handle}`}
+      className="inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-md border border-line bg-ink-2/80 sm:w-11 text-silver transition-colors hover:border-accent hover:text-white"
+    >
+      <InstagramIcon size={20} />
+    </ExternalLink>
   );
 }

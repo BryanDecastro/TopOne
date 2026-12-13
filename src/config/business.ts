@@ -83,7 +83,8 @@ export interface BusinessConfig {
   siteUrl: string;
   /** Official logo file under /public (SVG/PNG/WebP). Empty → the built-in wordmark is used. */
   logo: { src: string; alt: string };
-  phone: { display: string; /** E.164, e.g. "+15551234567" */ e164: string };
+  /** showCall: false → the number appears only as WhatsApp (no "Call" link, no telephone in Google data). */
+  phone: { display: string; /** E.164, e.g. "+15551234567" */ e164: string; showCall: boolean };
   /** WhatsApp number with country code, digits only, e.g. "15551234567". Empty → all WhatsApp buttons are hidden. */
   whatsapp: string;
   email: string;
@@ -135,6 +136,12 @@ export interface BusinessConfig {
     /** Social share image, 1200×630 JPG/PNG (the og:image size tags assume this). Empty → no og:image tag. */
     og: string;
   };
+  about: {
+    /** Real photo of the shop or team (path under /public). Empty → text-only layout. */
+    photo: string;
+    /** The owner's own story per language (founding year, experience…). Empty → general intro text. */
+    story: Partial<Record<Locale, string>>;
+  };
   /** Up to 6 images downloaded from the owner's own Instagram posts. Missing slots show branded tiles. */
   instagramGallery: GalleryImage[];
 }
@@ -147,7 +154,8 @@ export const business: BusinessConfig = {
   logo: { src: '', alt: 'TOP ONE Car Service logo' },
 
   // ── Contact — phone/location provided by the owner (2026-12-11) ─────────────
-  phone: { display: '+1 (754) 305-5386', e164: '+17543055386' },
+  // Owner asked for WhatsApp only, no phone-call links (2026-12-13).
+  phone: { display: '+1 (754) 305-5386', e164: '+17543055386', showCall: false },
   // Same number assumed to be on WhatsApp — clear this field if it is not.
   whatsapp: '17543055386',
   email: '',
@@ -220,6 +228,9 @@ export const business: BusinessConfig = {
     og: '/media/og.jpg',
   },
 
+  // ── About — waiting for the owner's real story and a shop/team photo ──────────
+  about: { photo: '', story: {} },
+
   instagramGallery: [
     // { src: '/images/instagram/post-1.webp', alt: 'Black sedan after a full paint correction', href: 'https://www.instagram.com/p/…/' },
   ],
@@ -231,7 +242,7 @@ export const enabledServices = business.services.filter((s) => s.enabled);
 
 export const whatsappNumber = business.whatsapp.replace(/\D/g, '');
 export const hasWhatsApp = whatsappNumber.length >= 8;
-export const hasPhone = business.phone.e164.trim() !== '' && business.phone.display.trim() !== '';
+export const hasPhone = business.phone.showCall && business.phone.e164.trim() !== '' && business.phone.display.trim() !== '';
 export const hasEmail = business.email.trim() !== '';
 
 export const formattedAddress = (() => {

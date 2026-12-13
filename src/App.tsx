@@ -5,6 +5,7 @@ import { Hero } from './components/sections/Hero';
 import { TrustBar } from './components/sections/TrustBar';
 import { Services } from './components/sections/Services';
 import { Detailing } from './components/sections/Detailing';
+import { About } from './components/sections/About';
 import { Reviews } from './components/sections/Reviews';
 import { InstagramGallery } from './components/sections/InstagramGallery';
 import { Contact } from './components/sections/Contact';
@@ -25,6 +26,7 @@ export default function App() {
         <TrustBar />
         <Services />
         <Detailing />
+        <About />
         <Reviews />
         <InstagramGallery />
         <Contact />
