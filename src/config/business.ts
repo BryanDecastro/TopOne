@@ -219,7 +219,7 @@ export const business: BusinessConfig = {
     heroVideo: '/media/hero.mp4',
     heroVideoWebm: '/media/hero.webm',
     // AI-generated (Higgsfield) illustrations — replace with real shop photos when available.
-    repair: '/media/repair.webp',
+    repair: '/media/repair-v2.webp',
     detailing: '/media/detailing.webp',
     before: '/media/before.webp',
     after: '/media/after.webp',
