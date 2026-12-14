@@ -49,7 +49,7 @@ function CategoryCta({ category, title, reverse }: { category: ServiceCategory; 
   );
 }
 
-function CategoryBlock({ category, title, text, image, art, reverse }: { category: ServiceCategory; title: string; text: string; image: string; art: ReactNode; reverse?: boolean }) {
+function CategoryBlock({ category, title, text, image, imagePosition = 'object-center', art, reverse }: { category: ServiceCategory; title: string; text: string; image: string; imagePosition?: string; art: ReactNode; reverse?: boolean }) {
   const services = enabledServices.filter((s) => s.category === category);
   const headingId = `cat-${category}`;
   if (services.length === 0) return null;
@@ -59,7 +59,7 @@ function CategoryBlock({ category, title, text, image, art, reverse }: { categor
       <Reveal className={`card relative mb-6 flex flex-col overflow-hidden sm:min-h-[300px] sm:flex-row sm:items-end ${reverse ? 'sm:justify-end sm:text-right' : ''}`}>
         <div className="relative aspect-[16/10] w-full sm:absolute sm:inset-0 sm:aspect-auto">
           {image ? (
-            <img src={image} alt="" loading="lazy" decoding="async" width={1200} height={600} className="absolute inset-0 h-full w-full object-cover" />
+            <img src={image} alt="" loading="lazy" decoding="async" width={1200} height={600} className={`absolute inset-0 h-full w-full object-cover ${imagePosition}`} />
           ) : (
             art
           )}
@@ -97,7 +97,7 @@ export function Services() {
             {t.services.unconfirmed} (dev only)
           </p>
         )}
-        <CategoryBlock category="repair" title={t.services.repairTitle} text={t.services.repairText} image={business.images.repair} art={<RepairArt />} />
+        <CategoryBlock category="repair" title={t.services.repairTitle} text={t.services.repairText} image={business.images.repair} imagePosition="object-[center_30%]" art={<RepairArt />} />
       </div>
     </section>
   );
