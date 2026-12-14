@@ -149,7 +149,8 @@ export interface BusinessConfig {
 export const business: BusinessConfig = {
   name: 'TOP ONE Car Service',
   shortName: 'TOP ONE',
-  siteUrl: 'https://topone.vercel.app',
+  // Own domain registered 2026-12-14 (Hostinger DNS → Vercel). topone.vercel.app redirects here.
+  siteUrl: 'https://toponecarservice.com',
 
   // Official logo sent by the owner (2026-12-13); white background removed. Original: assets-src/logo-original.webp
   logo: { src: '/media/logo.webp', alt: 'TOP ONE Car Service logo' },
