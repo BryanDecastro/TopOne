@@ -151,25 +151,25 @@ export const business: BusinessConfig = {
   shortName: 'TOP ONE',
   siteUrl: 'https://topone.vercel.app',
 
-  logo: { src: '', alt: 'TOP ONE Car Service logo' },
+  // Official logo sent by the owner (2026-12-13); white background removed. Original: assets-src/logo-original.webp
+  logo: { src: '/media/logo.webp', alt: 'TOP ONE Car Service logo' },
 
   // ── Contact — phone/location provided by the owner (2026-12-11) ─────────────
   // Owner asked for WhatsApp only, no phone-call links (2026-12-13).
   phone: { display: '+1 (754) 305-5386', e164: '+17543055386', showCall: false },
-  // Same number assumed to be on WhatsApp — clear this field if it is not.
+  // Confirmed by the owner: this number is on WhatsApp (2026-12-13).
   whatsapp: '17543055386',
   email: '',
-  address: { street: '', city: '', region: '', postalCode: '', country: '' },
-  // 26°16'45.2"N 80°08'51.7"W — street address not provided yet.
-  geo: { lat: 26.279222, lng: -80.147694 },
+  address: { street: '', city: 'Pompano Beach', region: 'FL', postalCode: '33064', country: 'US' },
+  // City/ZIP and pin from the owner's Google Maps share (2026-12-13) — street and number not provided yet.
+  geo: { lat: 26.279193, lng: -80.147416 },
   maps: {
-    embedUrl: 'https://maps.google.com/maps?q=26.279222,-80.147694&z=16&output=embed',
-    link: 'https://www.google.com/maps/search/?api=1&query=26.279222,-80.147694',
+    embedUrl: 'https://maps.google.com/maps?q=26.279193,-80.147416&z=17&output=embed',
+    link: 'https://maps.app.goo.gl/nrkdRKr62x27CEgb8',
   },
   hours: [
-    // Example (uncomment and adjust once verified):
-    // { days: ['Mo', 'Tu', 'We', 'Th', 'Fr'], opens: '08:00', closes: '18:00' },
-    // { days: ['Sa'], opens: '09:00', closes: '14:00' },
+    // Every day 9 AM – 6 PM, provided by the owner (2026-12-13).
+    { days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], opens: '09:00', closes: '18:00' },
   ],
 
   // ── Social — Instagram is the verified official profile ─────────────────────
@@ -184,8 +184,8 @@ export const business: BusinessConfig = {
     googleReviews: '',
   },
 
-  // ── Services — SUGGESTED list, confirm with the owner before publishing ─────
-  servicesConfirmed: false,
+  // ── Services — owner confirmed he does all car maintenance and has a detailing team (2026-12-13)
+  servicesConfirmed: true,
   services: [
     { id: 'diagnostics', category: 'repair', icon: 'diagnostics', enabled: true },
     { id: 'brakes', category: 'repair', icon: 'brakes', enabled: true },

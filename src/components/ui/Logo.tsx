@@ -7,9 +7,9 @@ export function Logo({ className = '', compact = false }: { className?: string; 
       <img
         src={business.logo.src}
         alt={business.logo.alt}
-        className={`h-11 w-auto sm:h-12 ${className}`}
-        width={180}
-        height={56}
+        className={`${compact ? 'h-14' : 'h-24 sm:h-28'} w-auto ${className}`}
+        width={400}
+        height={244}
         decoding="async"
       />
     );

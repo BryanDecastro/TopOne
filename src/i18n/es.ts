@@ -4,9 +4,10 @@ const es: Dictionary = {
   meta: {
     langName: 'Español',
     skip: 'Saltar al contenido principal',
-    title: 'Mecánica, Mantenimiento y Detallado de Autos',
+    title: 'Mecánica y Detallado de Autos',
     inCity: 'en {city}',
-    description: 'Mecánica, mantenimiento y detallado de autos en un solo lugar: diagnóstico, frenos, cambio de aceite, suspensión, limpieza interior y exterior, pulido y protección de pintura. Pide tu cotización por WhatsApp.',
+    allInOne: 'en un solo lugar',
+    description: 'Mecánica, mantenimiento y detallado de autos {where}: diagnóstico, frenos, cambio de aceite, suspensión, limpieza interior y exterior, pulido y protección de pintura. Pide tu cotización por WhatsApp.',
   },
   nav: {
     home: 'Inicio',
@@ -166,7 +167,7 @@ const es: Dictionary = {
   about: {
     heading: 'Sobre Nosotros',
     title: 'Mecánica y estética, bien hechas.',
-    p1: 'TOP ONE Car Service reúne mecánica, mantenimiento y estética automotriz en un solo lugar, para que todo lo que tu auto necesita quede en manos de un equipo de confianza.',
+    p1: 'TOP ONE Car Service, en Pompano Beach, se encarga de todo lo que tu auto necesita: todo tipo de mantenimiento y mecánica, y un equipo propio de detallado para dejarlo impecable — todo en un solo lugar.',
     p2: 'Te explicamos lo que tu auto necesita con palabras simples, y puedes hablar directamente con nosotros por WhatsApp o Instagram — antes, durante y después del servicio.',
     values: [
       { title: 'Todo en un solo lugar', text: 'Mecánica, mantenimiento y estética sin ir de taller en taller.' },

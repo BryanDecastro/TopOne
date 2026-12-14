@@ -6,12 +6,20 @@ import es from '../i18n/es';
 
 const dicts: Record<Locale, Dictionary> = { en, pt, es };
 
+/** "Pompano Beach, FL" once the city is configured, otherwise empty. */
+const place = () => {
+  const { city, region } = business.address;
+  return city.trim() ? [city.trim(), region.trim()].filter(Boolean).join(', ') : '';
+};
+
 export function seoTitle(locale: Locale): string {
   const m = dicts[locale].meta;
-  const city = business.address.city.trim();
-  return `${business.name} | ${m.title}${city ? ` ${m.inCity.replace('{city}', city)}` : ''}`;
+  const p = place();
+  return `${business.name} | ${m.title}${p ? ` ${m.inCity.replace('{city}', p)}` : ''}`;
 }
 
 export function seoDescription(locale: Locale): string {
-  return dicts[locale].meta.description;
+  const m = dicts[locale].meta;
+  const p = place();
+  return m.description.replace('{where}', p ? m.inCity.replace('{city}', p) : m.allInOne);
 }

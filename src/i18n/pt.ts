@@ -4,9 +4,10 @@ const pt: Dictionary = {
   meta: {
     langName: 'Português',
     skip: 'Pular para o conteúdo principal',
-    title: 'Mecânica, Manutenção e Estética Automotiva',
+    title: 'Mecânica e Estética Automotiva',
     inCity: 'em {city}',
-    description: 'Mecânica, manutenção e estética automotiva em um só lugar: diagnóstico, freios, troca de óleo, suspensão, limpeza interna e externa, polimento e proteção de pintura. Peça seu orçamento pelo WhatsApp.',
+    allInOne: 'em um só lugar',
+    description: 'Mecânica, manutenção e estética automotiva {where}: diagnóstico, freios, troca de óleo, suspensão, limpeza interna e externa, polimento e proteção de pintura. Peça seu orçamento pelo WhatsApp.',
   },
   nav: {
     home: 'Início',
@@ -166,7 +167,7 @@ const pt: Dictionary = {
   about: {
     heading: 'Sobre Nós',
     title: 'Mecânica e estética, do jeito certo.',
-    p1: 'A TOP ONE Car Service reúne mecânica, manutenção e estética automotiva em um só lugar, para que tudo o que o seu carro precisa fique com uma equipe de confiança.',
+    p1: 'A TOP ONE Car Service, em Pompano Beach, cuida de tudo o que o seu carro precisa: todo tipo de manutenção e mecânica, e uma equipe própria de estética automotiva para deixar o carro impecável — tudo em um só lugar.',
     p2: 'Explicamos o que o seu carro precisa em palavras simples, e você fala direto com a gente pelo WhatsApp ou Instagram — antes, durante e depois do serviço.',
     values: [
       { title: 'Tudo em um só lugar', text: 'Mecânica, manutenção e estética sem rodar de oficina em oficina.' },

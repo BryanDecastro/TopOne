@@ -2,9 +2,10 @@ const en = {
   meta: {
     langName: 'English',
     skip: 'Skip to main content',
-    title: 'Auto Repair, Maintenance & Detailing',
+    title: 'Auto Repair & Detailing',
     inCity: 'in {city}',
-    description: 'Auto repair, maintenance and car detailing in one place: diagnostics, brakes, oil change, suspension, interior and exterior detailing, polishing and paint protection. Get a quote on WhatsApp.',
+    allInOne: 'in one place',
+    description: 'Auto repair, maintenance and car detailing {where}: diagnostics, brakes, oil change, suspension, interior and exterior detailing, polishing and paint protection. Get a quote on WhatsApp.',
   },
   nav: {
     home: 'Home',
@@ -164,7 +165,7 @@ const en = {
   about: {
     heading: 'About Us',
     title: 'Mechanics and detailing, done right.',
-    p1: 'TOP ONE Car Service brings auto repair, maintenance and detailing together in one place, so everything your car needs is handled by one team you can trust.',
+    p1: 'TOP ONE Car Service in Pompano Beach takes care of everything your car needs: all kinds of maintenance and mechanical repair, plus our own detailing team to keep it looking its best — all in one place.',
     p2: 'We explain what your car needs in plain words, and you can talk to us directly on WhatsApp or Instagram — before, during and after the service.',
     values: [
       { title: 'All in one place', text: 'Repair, maintenance and detailing without running from shop to shop.' },
