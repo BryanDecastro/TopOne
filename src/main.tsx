@@ -9,9 +9,18 @@ import '@fontsource/barlow-condensed/latin-800-italic.css';
 import './index.css';
 import App from './App';
 import { I18nProvider, preferredLocaleRedirect } from './i18n';
+import { business } from './config/business';
+
+/** The old *.vercel.app address sends visitors to the official domain (same page, language and section). */
+function officialDomainRedirect(): string | null {
+  // Only the old production address; preview deployments (topone-<hash>-….vercel.app) stay usable for testing.
+  if (!business.siteUrl || window.location.hostname !== 'topone.vercel.app') return null;
+  const { pathname, search, hash } = window.location;
+  return `${business.siteUrl}${pathname}${search}${hash}`;
+}
 
 // A visitor who chose Portuguese or Spanish before goes straight to that language's page.
-const redirect = preferredLocaleRedirect();
+const redirect = officialDomainRedirect() ?? preferredLocaleRedirect();
 if (redirect) {
   window.location.replace(redirect);
 } else {
