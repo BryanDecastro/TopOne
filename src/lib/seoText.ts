@@ -6,7 +6,7 @@ import es from '../i18n/es';
 
 const dicts: Record<Locale, Dictionary> = { en, pt, es };
 
-/** "Pompano Beach, FL" once the city is configured, otherwise empty. */
+/** "Deerfield Beach, FL" once the city is configured, otherwise empty. */
 const place = () => {
   const { city, region } = business.address;
   return city.trim() ? [city.trim(), region.trim()].filter(Boolean).join(', ') : '';

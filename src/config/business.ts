@@ -33,7 +33,9 @@ export type ServiceIconName =
   | 'deepclean'
   | 'polish'
   | 'protection'
-  | 'restore';
+  | 'restore'
+  | 'ac'
+  | 'tires';
 
 export interface Service {
   /** Unique id. Names/descriptions live in src/i18n/*.ts under services.items[id]. */
@@ -161,16 +163,16 @@ export const business: BusinessConfig = {
   // Confirmed by the owner: this number is on WhatsApp (2026-12-13).
   whatsapp: '17543055386',
   email: '',
-  address: { street: '', city: 'Pompano Beach', region: 'FL', postalCode: '33064', country: 'US' },
-  // City/ZIP and pin from the owner's Google Maps share (2026-12-13) — street and number not provided yet.
+  address: { street: '4100 N Powerline Rd', city: 'Deerfield Beach', region: 'FL', postalCode: '33073', country: 'US' },
+  // Street/city/ZIP from the shop's official flyer on Instagram (2026-12-13); pin from the owner's Google Maps share.
   geo: { lat: 26.279193, lng: -80.147416 },
   maps: {
     embedUrl: 'https://maps.google.com/maps?q=26.279193,-80.147416&z=17&output=embed',
     link: 'https://maps.app.goo.gl/nrkdRKr62x27CEgb8',
   },
   hours: [
-    // Every day 9 AM – 6 PM, provided by the owner (2026-12-13).
-    { days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], opens: '09:00', closes: '18:00' },
+    // Monday–Saturday per the official flyer; 9 AM – 6 PM provided by the owner (2026-12-13). Closed Sunday.
+    { days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], opens: '09:00', closes: '18:00' },
   ],
 
   // ── Social — Instagram is the verified official profile ─────────────────────
@@ -193,6 +195,8 @@ export const business: BusinessConfig = {
     { id: 'oil', category: 'repair', icon: 'oil', enabled: true },
     { id: 'suspension', category: 'repair', icon: 'suspension', enabled: true },
     { id: 'electrical', category: 'repair', icon: 'electrical', enabled: true },
+    { id: 'ac', category: 'repair', icon: 'ac', enabled: true }, // on the official flyer
+    { id: 'tires', category: 'repair', icon: 'tires', enabled: true }, // on the official flyer (tires, balancing)
     { id: 'general', category: 'repair', icon: 'repair', enabled: true },
     { id: 'exterior', category: 'detailing', icon: 'exterior', enabled: true },
     { id: 'interior', category: 'detailing', icon: 'interior', enabled: true },
@@ -232,8 +236,14 @@ export const business: BusinessConfig = {
   // ── About — waiting for the owner's real story and a shop/team photo ──────────
   about: { photo: '', story: {} },
 
+  // Stills from the owner's own Instagram videos (@topone_carservice, 2026-12-13).
   instagramGallery: [
-    // { src: '/images/instagram/post-1.webp', alt: 'Black sedan after a full paint correction', href: 'https://www.instagram.com/p/…/' },
+    { src: '/images/instagram/mechanic-engine.webp', alt: 'TOP ONE mechanic working under the hood of a Volkswagen' },
+    { src: '/images/instagram/mechanic-oil.webp', alt: 'TOP ONE mechanic doing an oil change' },
+    { src: '/images/instagram/brakes.webp', alt: 'New drilled brake rotor installed' },
+    { src: '/images/instagram/alternator.webp', alt: 'New alternator next to the old one being replaced' },
+    { src: '/images/instagram/radiator.webp', alt: 'New radiator next to the old one' },
+    { src: '/images/instagram/engine-lift.webp', alt: 'Engine repair in progress at the shop' },
   ],
 };
 

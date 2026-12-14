@@ -59,6 +59,8 @@ const pt: Dictionary = {
       suspension: { name: 'Suspensão', desc: 'Amortecedores e componentes de direção para uma rodagem suave.' },
       electrical: { name: 'Bateria e Elétrica', desc: 'Bateria, carga, iluminação e falhas elétricas.' },
       general: { name: 'Reparos Gerais', desc: 'Reparos mecânicos feitos com cuidado e transparência.' },
+      ac: { name: 'Ar-condicionado', desc: 'Verificação, recarga e reparo do ar-condicionado.' },
+      tires: { name: 'Pneus e Balanceamento', desc: 'Pneus, balanceamento das rodas e serviços de pneus.' },
       exterior: { name: 'Estética Externa', desc: 'Lavagem técnica, descontaminação e acabamento.' },
       interior: { name: 'Estética Interna', desc: 'Bancos, carpetes, painel e acabamentos limpos e renovados.' },
       deepclean: { name: 'Limpeza Profunda', desc: 'Limpeza minuciosa para sujeira pesada, manchas e odores.' },
@@ -167,7 +169,7 @@ const pt: Dictionary = {
   about: {
     heading: 'Sobre Nós',
     title: 'Mecânica e estética, do jeito certo.',
-    p1: 'A TOP ONE Car Service, em Pompano Beach, cuida de tudo o que o seu carro precisa: todo tipo de manutenção e mecânica, e uma equipe própria de estética automotiva para deixar o carro impecável — tudo em um só lugar.',
+    p1: 'A TOP ONE Car Service, em Deerfield Beach, cuida de tudo o que o seu carro precisa: todo tipo de manutenção e mecânica, e uma equipe própria de estética automotiva para deixar o carro impecável — tudo em um só lugar.',
     p2: 'Explicamos o que o seu carro precisa em palavras simples, e você fala direto com a gente pelo WhatsApp ou Instagram — antes, durante e depois do serviço.',
     values: [
       { title: 'Tudo em um só lugar', text: 'Mecânica, manutenção e estética sem rodar de oficina em oficina.' },

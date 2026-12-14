@@ -57,6 +57,8 @@ const en = {
       suspension: { name: 'Suspension', desc: 'Shocks, struts and steering components for a smooth ride.' },
       electrical: { name: 'Battery & Electrical', desc: 'Battery, charging, lighting and electrical faults.' },
       general: { name: 'General Repairs', desc: 'Mechanical repairs handled with care and transparency.' },
+      ac: { name: 'Air Conditioning', desc: 'A/C checks, recharge and repairs to keep you cool.' },
+      tires: { name: 'Tires & Balancing', desc: 'Tires, wheel balancing and tire service.' },
       exterior: { name: 'Exterior Detailing', desc: 'Hand wash, decontamination and finishing.' },
       interior: { name: 'Interior Detailing', desc: 'Seats, carpets, dash and trim cleaned and refreshed.' },
       deepclean: { name: 'Deep Cleaning', desc: 'Thorough cleaning for heavy dirt, stains and odors.' },
@@ -165,7 +167,7 @@ const en = {
   about: {
     heading: 'About Us',
     title: 'Mechanics and detailing, done right.',
-    p1: 'TOP ONE Car Service in Pompano Beach takes care of everything your car needs: all kinds of maintenance and mechanical repair, plus our own detailing team to keep it looking its best — all in one place.',
+    p1: 'TOP ONE Car Service in Deerfield Beach takes care of everything your car needs: all kinds of maintenance and mechanical repair, plus our own detailing team to keep it looking its best — all in one place.',
     p2: 'We explain what your car needs in plain words, and you can talk to us directly on WhatsApp or Instagram — before, during and after the service.',
     values: [
       { title: 'All in one place', text: 'Repair, maintenance and detailing without running from shop to shop.' },

@@ -2,6 +2,8 @@ import {
   Activity,
   BatteryCharging,
   Car,
+  CircleDot,
+  Snowflake,
   CircleGauge,
   Droplets,
   Droplet,
@@ -28,6 +30,8 @@ const map: Record<ServiceIconName, LucideIcon> = {
   polish: Sparkles,
   protection: ShieldCheck,
   restore: Paintbrush,
+  ac: Snowflake,
+  tires: CircleDot,
 };
 
 export function ServiceIcon({ name, className }: { name: ServiceIconName; className?: string }) {
