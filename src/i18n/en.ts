@@ -59,6 +59,7 @@ const en = {
       general: { name: 'General Repairs', desc: 'Mechanical repairs handled with care and transparency.' },
       ac: { name: 'Air Conditioning', desc: 'A/C checks, recharge and repairs to keep you cool.' },
       tires: { name: 'Tires & Balancing', desc: 'Tires, wheel balancing and tire service.' },
+      injection: { name: 'Fuel Injection', desc: 'Electronic fuel injection diagnostics, cleaning and repair.' },
       exterior: { name: 'Exterior Detailing', desc: 'Hand wash, decontamination and finishing.' },
       interior: { name: 'Interior Detailing', desc: 'Seats, carpets, dash and trim cleaned and refreshed.' },
       deepclean: { name: 'Deep Cleaning', desc: 'Thorough cleaning for heavy dirt, stains and odors.' },

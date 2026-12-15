@@ -61,6 +61,7 @@ const pt: Dictionary = {
       general: { name: 'Reparos Gerais', desc: 'Reparos mecânicos feitos com cuidado e transparência.' },
       ac: { name: 'Ar-condicionado', desc: 'Verificação, recarga e reparo do ar-condicionado.' },
       tires: { name: 'Pneus e Balanceamento', desc: 'Pneus, balanceamento das rodas e serviços de pneus.' },
+      injection: { name: 'Injeção Eletrônica', desc: 'Diagnóstico, limpeza e reparo da injeção eletrônica.' },
       exterior: { name: 'Estética Externa', desc: 'Lavagem técnica, descontaminação e acabamento.' },
       interior: { name: 'Estética Interna', desc: 'Bancos, carpetes, painel e acabamentos limpos e renovados.' },
       deepclean: { name: 'Limpeza Profunda', desc: 'Limpeza minuciosa para sujeira pesada, manchas e odores.' },

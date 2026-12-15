@@ -3,6 +3,7 @@ import {
   BatteryCharging,
   Car,
   CircleDot,
+  Fuel,
   Snowflake,
   CircleGauge,
   Droplets,
@@ -32,6 +33,7 @@ const map: Record<ServiceIconName, LucideIcon> = {
   restore: Paintbrush,
   ac: Snowflake,
   tires: CircleDot,
+  injection: Fuel,
 };
 
 export function ServiceIcon({ name, className }: { name: ServiceIconName; className?: string }) {

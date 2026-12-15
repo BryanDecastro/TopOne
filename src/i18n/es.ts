@@ -61,6 +61,7 @@ const es: Dictionary = {
       general: { name: 'Reparaciones Generales', desc: 'Reparaciones mecánicas con cuidado y transparencia.' },
       ac: { name: 'Aire Acondicionado', desc: 'Revisión, recarga y reparación del aire acondicionado.' },
       tires: { name: 'Llantas y Balanceo', desc: 'Llantas, balanceo de ruedas y servicio de neumáticos.' },
+      injection: { name: 'Inyección Electrónica', desc: 'Diagnóstico, limpieza y reparación de la inyección electrónica.' },
       exterior: { name: 'Detallado Exterior', desc: 'Lavado a mano, descontaminación y acabado.' },
       interior: { name: 'Detallado Interior', desc: 'Asientos, alfombras, tablero y molduras renovados.' },
       deepclean: { name: 'Limpieza Profunda', desc: 'Limpieza a fondo para suciedad, manchas y olores.' },

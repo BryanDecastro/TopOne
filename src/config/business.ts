@@ -35,7 +35,8 @@ export type ServiceIconName =
   | 'protection'
   | 'restore'
   | 'ac'
-  | 'tires';
+  | 'tires'
+  | 'injection';
 
 export interface Service {
   /** Unique id. Names/descriptions live in src/i18n/*.ts under services.items[id]. */
@@ -197,6 +198,7 @@ export const business: BusinessConfig = {
     { id: 'electrical', category: 'repair', icon: 'electrical', enabled: true },
     { id: 'ac', category: 'repair', icon: 'ac', enabled: true }, // on the official flyer
     { id: 'tires', category: 'repair', icon: 'tires', enabled: true }, // on the official flyer (tires, balancing)
+    { id: 'injection', category: 'repair', icon: 'injection', enabled: true }, // on the official flyer (injeção eletrônica)
     { id: 'general', category: 'repair', icon: 'repair', enabled: true },
     { id: 'exterior', category: 'detailing', icon: 'exterior', enabled: true },
     { id: 'interior', category: 'detailing', icon: 'interior', enabled: true },
