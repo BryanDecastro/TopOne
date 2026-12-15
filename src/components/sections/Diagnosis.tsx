@@ -21,12 +21,31 @@ const FORM_SERVICE: Record<ProblemKey, string> = {
   other: 'general',
 };
 
-/** "What's going on with your car?" — pick a symptom, get a WhatsApp button with a matching message. */
+/** "What's going on with your car?" — pick one or more symptoms, get a WhatsApp button with a matching message. */
 export function Diagnosis() {
   const { t } = useI18n();
-  const [problem, setProblem] = useState<ProblemKey | null>(null);
+  const [selected, setSelected] = useState<ProblemKey[]>([]);
   const d = t.diagnosis;
-  const wa = problem ? whatsappLink(d.options[problem].msg) : null;
+  const toggle = (key: ProblemKey) =>
+    setSelected((cur) => (cur.includes(key) ? cur.filter((k) => k !== key) : PROBLEMS.filter((k) => k === key || cur.includes(k))));
+
+  // One symptom → its own message. Several → a short list, plus a "details" prompt when "Another problem" is ticked.
+  const message =
+    selected.length === 0
+      ? ''
+      : selected.length === 1
+        ? d.options[selected[0]].msg
+        : [
+            d.multiIntro,
+            ...selected.filter((k) => k !== 'other').map((k) => `• ${d.options[k].label}`),
+            selected.includes('other') ? `• ${d.otherNote}` : '',
+            '',
+            d.multiOutro,
+          ]
+            .filter((line, i, arr) => line !== '' || (i > 0 && arr[i - 1] !== ''))
+            .join('\n');
+  const first = selected[0];
+  const wa = message ? whatsappLink(message) : null;
 
   return (
     <div role="group" aria-labelledby="diagnosis-title" className="card mt-12 p-5 sm:mt-16 sm:p-8">
@@ -42,22 +61,23 @@ export function Diagnosis() {
 
       <fieldset className="mt-5">
         <legend className="sr-only">{d.heading}</legend>
+        <p className="mb-3 text-sm text-muted">{d.multiHint}</p>
         <div className="grid grid-cols-1 gap-2.5 min-[480px]:grid-cols-2 lg:grid-cols-4">
           {PROBLEMS.map((key) => {
-            const selected = problem === key;
+            const isOn = selected.includes(key);
             return (
               <label
                 key={key}
                 className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 text-[0.95rem] font-medium has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-accent/60 ${
-                  selected ? 'border-accent bg-accent/15 text-white' : 'border-line bg-ink-2 text-silver hover:border-white/40 hover:text-white'
+                  isOn ? 'border-accent bg-accent/15 text-white' : 'border-line bg-ink-2 text-silver hover:border-white/40 hover:text-white'
                 }`}
               >
-                <input type="radio" name="diagnosis" value={key} checked={selected} onChange={() => setProblem(key)} className="sr-only" />
+                <input type="checkbox" name="diagnosis" value={key} checked={isOn} onChange={() => toggle(key)} className="sr-only" />
                 <span
                   aria-hidden="true"
-                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${selected ? 'border-accent bg-accent' : 'border-muted'}`}
+                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 ${isOn ? 'border-accent bg-accent' : 'border-muted'}`}
                 >
-                  {selected && <Check className="h-3 w-3 text-white" strokeWidth={3} />}
+                  {isOn && <Check className="h-3 w-3 text-white" strokeWidth={3} />}
                 </span>
                 {d.options[key].label}
               </label>
@@ -67,13 +87,13 @@ export function Diagnosis() {
       </fieldset>
 
       <div className="mt-5" aria-live="polite">
-        {problem && hasWhatsApp && wa ? (
+        {first && hasWhatsApp && wa ? (
           <ExternalLink href={wa} className="btn w-full bg-wa text-ink transition-none hover:brightness-110 sm:w-auto">
             <WhatsAppIcon size={20} />
-            {d.send}
+            {selected.length > 1 ? `${d.send} (${selected.length})` : d.send}
           </ExternalLink>
-        ) : problem ? (
-          <button type="button" onClick={() => requestQuoteFor(FORM_SERVICE[problem])} className="btn-primary w-full transition-none sm:w-auto">
+        ) : first ? (
+          <button type="button" onClick={() => requestQuoteFor(FORM_SERVICE[first])} className="btn-primary w-full transition-none sm:w-auto">
             {t.services.requestQuote}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>

@@ -78,6 +78,10 @@ const en = {
     sub: 'Pick what you’re noticing and send it to us on WhatsApp.',
     send: 'Send on WhatsApp',
     pick: 'Choose an option above',
+    multiHint: 'You can select more than one.',
+    multiIntro: 'Hello TOP ONE Car Service! My car has these problems:',
+    otherNote: 'Another problem (I’ll explain below)',
+    multiOutro: 'I’d like to have it checked.',
     options: {
       noise: { label: 'My car is making a noise', msg: 'Hello TOP ONE Car Service! My car is making a strange noise and I’d like to have it checked.' },
       vibration: { label: 'My car is vibrating', msg: 'Hello TOP ONE Car Service! My car is vibrating while driving and I’d like to have it checked.' },

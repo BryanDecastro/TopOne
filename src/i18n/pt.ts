@@ -80,6 +80,10 @@ const pt: Dictionary = {
     sub: 'Escolha o que você está percebendo e envie para nós pelo WhatsApp.',
     send: 'Enviar no WhatsApp',
     pick: 'Escolha uma opção acima',
+    multiHint: 'Você pode marcar mais de uma opção.',
+    multiIntro: 'Olá, TOP ONE Car Service! Meu carro está com estes problemas:',
+    otherNote: 'Outro problema (explico abaixo)',
+    multiOutro: 'Gostaria de fazer uma avaliação.',
     options: {
       noise: { label: 'Meu carro está fazendo barulho', msg: 'Olá, TOP ONE Car Service! Meu carro está fazendo um barulho estranho e gostaria de fazer uma avaliação.' },
       vibration: { label: 'Meu carro está vibrando', msg: 'Olá, TOP ONE Car Service! Meu carro está vibrando quando dirijo e gostaria de fazer uma avaliação.' },
