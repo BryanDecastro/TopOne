@@ -129,11 +129,8 @@ function ServiceCard({ service, onOpen }: { service: Service; onOpen: () => void
     >
       <ServicePhoto service={service} className="absolute inset-0" />
       <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
-      <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:p-4">
+      <span className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
         <span className="font-display text-lg font-bold uppercase leading-tight tracking-wide text-white sm:text-2xl">{name}</span>
-        <span aria-hidden="true" className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-white sm:flex">
-          <ArrowRight className="h-4 w-4" />
-        </span>
       </span>
     </button>
   );

@@ -7,7 +7,6 @@ import { Services } from './components/sections/Services';
 import { Detailing } from './components/sections/Detailing';
 import { About } from './components/sections/About';
 import { Reviews } from './components/sections/Reviews';
-import { InstagramGallery } from './components/sections/InstagramGallery';
 import { Contact } from './components/sections/Contact';
 import { FinalCta } from './components/sections/FinalCta';
 import { Footer } from './components/sections/Footer';
@@ -28,7 +27,6 @@ export default function App() {
         <Detailing />
         <About />
         <Reviews />
-        <InstagramGallery />
         <Contact />
         <FinalCta />
       </main>
