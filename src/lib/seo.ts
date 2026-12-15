@@ -8,6 +8,7 @@ import en from '../i18n/en';
 import type { Locale } from '../config/business';
 import { seoDescription, seoTitle } from './seoText';
 import { SCHEMA_DAYS } from './hours';
+import { privacyText } from '../i18n/privacy';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const abs = (path: string) => (!path ? '' : /^https?:\/\//.test(path) ? path : business.siteUrl ? `${business.siteUrl}${path.startsWith('/') ? '' : '/'}${path}` : '');
@@ -99,6 +100,20 @@ export function buildHeadTags(locale: Locale = 'en') {
   if (og) tags.push(`<meta property="og:image" content="${og}" />`, `<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`, `<meta name="twitter:image" content="${og}" />`);
   if (business.images.hero) tags.push(`<link rel="preload" as="image" href="${business.images.hero}" fetchpriority="high" />`);
   tags.push(`<script type="application/ld+json">${JSON.stringify(buildJsonLd(locale)).replace(/</g, '\\u003c')}</script>`);
+  return tags.join('\n    ');
+}
+
+export const privacyPath = (l: Locale) => `${localePath(l)}privacy/`;
+
+export function buildPrivacyHead(locale: Locale) {
+  const p = privacyText[locale];
+  const tags = [`<title>${esc(`${p.title} | ${business.name}`)}</title>`, `<meta name="description" content="${esc(p.description)}" />`];
+  if (business.siteUrl) {
+    const url = (l: Locale) => `${business.siteUrl}${privacyPath(l)}`;
+    tags.push(`<link rel="canonical" href="${url(locale)}" />`);
+    for (const l of LOCALES) tags.push(`<link rel="alternate" hreflang="${HREFLANG[l]}" href="${url(l)}" />`);
+    tags.push(`<link rel="alternate" hreflang="x-default" href="${url('en')}" />`);
+  }
   return tags.join('\n    ');
 }
 

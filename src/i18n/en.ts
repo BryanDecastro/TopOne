@@ -157,8 +157,9 @@ const en = {
     errYear: 'Please enter a valid year.',
     errService: 'Please choose a service.',
     copied: 'Message copied! Paste it in our Instagram DM.',
-    opened: 'WhatsApp opened with your message ready to send.',
-    privacy: 'Your details are only used to prepare your message. Nothing is stored on this website.',
+    opened: 'Your message is ready in WhatsApp.',
+    notOpened: 'Didn’t open? Tap here',
+    privacy: 'Your details are used to prepare a message that opens in WhatsApp. This website does not store them.',
   },
   waMsg: {
     greeting: 'Hello TOP ONE Car Service! I would like a quote.',
@@ -184,6 +185,7 @@ const en = {
     contact: 'Contact',
     follow: 'Follow us',
     rights: 'All rights reserved.',
+    privacy: 'Privacy Policy',
   },
   floating: {
     whatsapp: 'Chat with us on WhatsApp',

@@ -159,8 +159,9 @@ const es: Dictionary = {
     errYear: 'Ingresa un año válido.',
     errService: 'Elige un servicio.',
     copied: '¡Mensaje copiado! Pégalo en nuestro DM de Instagram.',
-    opened: 'WhatsApp abierto con tu mensaje listo para enviar.',
-    privacy: 'Tus datos solo se usan para preparar el mensaje. Nada se guarda en este sitio.',
+    opened: 'Tu mensaje está listo en WhatsApp.',
+    notOpened: '¿No se abrió? Toca aquí',
+    privacy: 'Tus datos se usan para preparar un mensaje que se abre en WhatsApp. Este sitio no los guarda.',
   },
   waMsg: {
     greeting: '¡Hola, TOP ONE Car Service! Me gustaría una cotización.',
@@ -186,6 +187,7 @@ const es: Dictionary = {
     contact: 'Contacto',
     follow: 'Síguenos',
     rights: 'Todos los derechos reservados.',
+    privacy: 'Política de Privacidad',
   },
   floating: {
     whatsapp: 'Escríbenos por WhatsApp',

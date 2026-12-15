@@ -1,4 +1,4 @@
-// Writes a fully rendered HTML page per language (/, /pt/, /es/) plus robots.txt and sitemap.xml.
+// Writes a fully rendered HTML page per language (/, /pt/, /es/), the privacy pages, robots.txt and sitemap.xml.
 // Runs after `vite build` (client) and `vite build --ssr` (server renderer).
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -23,6 +23,22 @@ for (const locale of ['en', 'pt', 'es']) {
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, html);
   console.log(`prerendered ${ssr.localePath(locale)} (${(html.length / 1024).toFixed(1)} kB)`);
+}
+
+// Privacy pages are plain HTML + CSS: the app's scripts are removed.
+const staticTemplate = template
+  .replace(/\s*<script type="module"[^>]*><\/script>/g, '')
+  .replace(/\s*<link rel="modulepreload"[^>]*>/g, '');
+if (/<script/.test(staticTemplate)) throw new Error('prerender: unexpected script left in the privacy page');
+for (const locale of ['en', 'pt', 'es']) {
+  const html = staticTemplate
+    .replace('<html lang="en">', `<html lang="${ssr.HTML_LANG[locale]}">`)
+    .replace('<!--SEO-->', ssr.buildPrivacyHead(locale))
+    .replace('<div id="root"></div>', `<div id="root">${ssr.renderPrivacy(locale)}</div>`);
+  const out = resolve(dist, `.${ssr.privacyPath(locale)}`, 'index.html');
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, html);
+  console.log(`prerendered ${ssr.privacyPath(locale)}`);
 }
 
 writeFileSync(resolve(dist, 'robots.txt'), ssr.buildRobots());

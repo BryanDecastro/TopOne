@@ -159,8 +159,9 @@ const pt: Dictionary = {
     errYear: 'Informe um ano válido.',
     errService: 'Escolha um serviço.',
     copied: 'Mensagem copiada! Cole no nosso Direct do Instagram.',
-    opened: 'WhatsApp aberto com sua mensagem pronta para enviar.',
-    privacy: 'Seus dados são usados apenas para preparar a mensagem. Nada é armazenado neste site.',
+    opened: 'Sua mensagem está pronta no WhatsApp.',
+    notOpened: 'Não abriu? Toque aqui',
+    privacy: 'Seus dados são usados para preparar uma mensagem que abre no WhatsApp. Este site não os armazena.',
   },
   waMsg: {
     greeting: 'Olá, TOP ONE Car Service! Gostaria de um orçamento.',
@@ -186,6 +187,7 @@ const pt: Dictionary = {
     contact: 'Contato',
     follow: 'Siga-nos',
     rights: 'Todos os direitos reservados.',
+    privacy: 'Política de Privacidade',
   },
   floating: {
     whatsapp: 'Fale conosco no WhatsApp',

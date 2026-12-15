@@ -1,10 +1,11 @@
 import { useEffect, useId, useState, type FormEvent } from 'react';
 import { CheckCircle2, Send } from 'lucide-react';
 import { enabledServices, hasWhatsApp, instagramDmUrl } from '../../config/business';
-import { useI18n } from '../../i18n';
+import { pathForLocale, useI18n } from '../../i18n';
 import { onQuoteService } from '../../lib/quoteBus';
 import { formatQuoteMessage, serviceName, whatsappLink, type QuoteData } from '../../lib/whatsapp';
 import { WhatsAppIcon, InstagramIcon } from '../ui/BrandIcons';
+import { ExternalLink } from '../ui/ExternalLink';
 
 const empty: QuoteData = { name: '', phone: '', year: '', make: '', model: '', service: '', details: '' };
 type Errors = Partial<Record<keyof QuoteData, string>>;
@@ -16,6 +17,8 @@ export function QuoteForm() {
   const [data, setData] = useState<QuoteData>(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<'' | 'opened' | 'copied'>('');
+  /** Link shown after sending, in case the browser blocked the new window. */
+  const [waHref, setWaHref] = useState('');
 
   useEffect(() => onQuoteService((id) => setData((d) => ({ ...d, service: id }))), []);
 
@@ -50,6 +53,7 @@ export function QuoteForm() {
     const wa = whatsappLink(message);
     if (wa) {
       window.open(wa, '_blank', 'noopener,noreferrer');
+      setWaHref(wa);
       setStatus('opened');
     } else {
       try {
@@ -98,13 +102,13 @@ export function QuoteForm() {
       <p className="mt-2 text-sm text-silver">{hasWhatsApp ? t.form.intro : t.form.introNoWa}</p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        {field('name', t.form.name, { autoComplete: 'name' }, true)}
-        {field('phone', t.form.phone, { type: 'tel', autoComplete: 'tel', inputMode: 'tel' }, true)}
+        {field('name', t.form.name, { autoComplete: 'name', maxLength: 80 }, true)}
+        {field('phone', t.form.phone, { type: 'tel', autoComplete: 'tel', inputMode: 'tel', maxLength: 25 }, true)}
       </div>
       <div className="mt-4 grid gap-4 sm:grid-cols-3">
         {field('year', t.form.year, { inputMode: 'numeric', maxLength: 4, placeholder: '2020' })}
-        {field('make', t.form.make, { placeholder: 'BMW' })}
-        {field('model', t.form.model, { placeholder: 'M3' })}
+        {field('make', t.form.make, { placeholder: 'BMW', maxLength: 40 })}
+        {field('model', t.form.model, { placeholder: 'M3', maxLength: 40 })}
       </div>
       <div className="mt-4">
         <label htmlFor="quote-service" className="label">
@@ -138,7 +142,7 @@ export function QuoteForm() {
       </div>
       <div className="mt-4">
         <label htmlFor="quote-details" className="label">{t.form.details}</label>
-        <textarea id="quote-details" name="details" rows={4} value={data.details} onChange={set('details')} placeholder={t.form.detailsPh} className="field resize-y" />
+        <textarea id="quote-details" name="details" rows={4} maxLength={1000} value={data.details} onChange={set('details')} placeholder={t.form.detailsPh} className="field resize-y" />
       </div>
 
       <button type="submit" className={`mt-6 w-full ${hasWhatsApp ? 'btn bg-wa text-ink hover:brightness-110' : 'btn-primary'}`}>
@@ -151,7 +155,15 @@ export function QuoteForm() {
         {status && <CheckCircle2 className="h-4 w-4" aria-hidden="true" />}
         {status === 'opened' ? t.form.opened : status === 'copied' ? t.form.copied : ''}
       </p>
-      <p className="mt-4 text-xs text-muted">{t.form.privacy}</p>
+      {status === 'opened' && (
+        <p className="mt-2 text-sm">
+          <ExternalLink href={waHref} className="text-white underline underline-offset-4">{t.form.notOpened}</ExternalLink>
+        </p>
+      )}
+      <p className="mt-4 text-xs text-muted">
+        {t.form.privacy}{' '}
+        <a href={`${pathForLocale(locale)}privacy/`} className="underline underline-offset-2 hover:text-white">{t.footer.privacy}</a>
+      </p>
     </form>
   );
 }

@@ -1,5 +1,5 @@
 import { business, enabledServices, formattedAddress, hasAddress, hasEmail, hasPhone, hasWhatsApp } from '../../config/business';
-import { useI18n } from '../../i18n';
+import { pathForLocale, useI18n } from '../../i18n';
 import { serviceName, whatsappLink } from '../../lib/whatsapp';
 import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon, YouTubeIcon } from '../ui/BrandIcons';
 import { ExternalLink } from '../ui/ExternalLink';
@@ -77,7 +77,8 @@ export function Footer() {
         </div>
       </div>
       <div className="container-x mt-12 border-t border-line pt-6 text-xs text-muted">
-        © {new Date().getFullYear()} {business.name}. {t.footer.rights}
+        © {new Date().getFullYear()} {business.name}. {t.footer.rights}{' '}
+        <a href={`${pathForLocale(locale)}privacy/`} className="underline underline-offset-2 hover:text-white">{t.footer.privacy}</a>
       </div>
     </footer>
   );
