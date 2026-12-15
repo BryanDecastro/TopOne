@@ -52,6 +52,11 @@ const pt: Dictionary = {
     requestQuote: 'Pedir orçamento',
     quoteFor: 'Pedir orçamento de {service}',
     unconfirmed: 'Lista de serviços aguardando confirmação do proprietário',
+    showAll: 'Ver todos os serviços',
+    showLess: 'Mostrar menos serviços',
+    close: 'Fechar',
+    viewDetails: 'Ver detalhes: {service}',
+    photoNote: 'Foto ilustrativa',
     items: {
       diagnostics: { name: 'Diagnóstico', desc: 'Scanner e inspeção para encontrar a causa real do problema.' },
       brakes: { name: 'Freios', desc: 'Pastilhas, discos e revisão do sistema de freios.' },
@@ -68,6 +73,21 @@ const pt: Dictionary = {
       polish: { name: 'Polimento', desc: 'Reduz riscos e manchas para devolver o brilho.' },
       protection: { name: 'Proteção de Pintura', desc: 'Selantes e vitrificação que protegem o acabamento.' },
       restoration: { name: 'Restauração', desc: 'Revitaliza pintura desbotada, faróis e plásticos.' },
+    },
+  },
+  diagnosis: {
+    heading: 'O que está acontecendo com seu carro?',
+    sub: 'Escolha o que você está percebendo e envie para nós pelo WhatsApp.',
+    send: 'Enviar no WhatsApp',
+    pick: 'Escolha uma opção acima',
+    options: {
+      noise: { label: 'Meu carro está fazendo barulho', msg: 'Olá, TOP ONE Car Service! Meu carro está fazendo um barulho estranho e gostaria de fazer uma avaliação.' },
+      vibration: { label: 'Meu carro está vibrando', msg: 'Olá, TOP ONE Car Service! Meu carro está vibrando quando dirijo e gostaria de fazer uma avaliação.' },
+      warning: { label: 'Uma luz acendeu no painel', msg: 'Olá, TOP ONE Car Service! Uma luz de alerta acendeu no painel do meu carro e gostaria de fazer um diagnóstico.' },
+      ac: { label: 'O ar-condicionado não está gelando', msg: 'Olá, TOP ONE Car Service! O ar-condicionado do meu carro não está gelando e gostaria de fazer uma avaliação.' },
+      brakes: { label: 'Estou com problemas nos freios', msg: 'Olá, TOP ONE Car Service! Estou com problemas nos freios do meu carro e gostaria de fazer uma avaliação.' },
+      service: { label: 'Preciso fazer uma revisão', msg: 'Olá, TOP ONE Car Service! Gostaria de agendar uma revisão para o meu carro.' },
+      other: { label: 'Outro problema', msg: 'Olá, TOP ONE Car Service! Estou com um problema no meu carro e gostaria de ajuda. O que está acontecendo:' },
     },
   },
   beforeAfter: {

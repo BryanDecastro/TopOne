@@ -52,6 +52,11 @@ const es: Dictionary = {
     requestQuote: 'Pedir cotización',
     quoteFor: 'Cotizar {service}',
     unconfirmed: 'Lista de servicios pendiente de confirmación del propietario',
+    showAll: 'Ver todos los servicios',
+    showLess: 'Mostrar menos servicios',
+    close: 'Cerrar',
+    viewDetails: 'Ver detalles: {service}',
+    photoNote: 'Foto ilustrativa',
     items: {
       diagnostics: { name: 'Diagnóstico', desc: 'Escaneo e inspección para encontrar la causa real del problema.' },
       brakes: { name: 'Frenos', desc: 'Pastillas, discos y revisión del sistema de frenos.' },
@@ -68,6 +73,21 @@ const es: Dictionary = {
       polish: { name: 'Pulido', desc: 'Reduce remolinos y opacidad para recuperar el brillo.' },
       protection: { name: 'Protección de Pintura', desc: 'Selladores y recubrimientos que protegen el acabado.' },
       restoration: { name: 'Restauración', desc: 'Revive pintura opaca, faros y molduras.' },
+    },
+  },
+  diagnosis: {
+    heading: '¿Qué le está pasando a tu auto?',
+    sub: 'Elige lo que estás notando y envíanoslo por WhatsApp.',
+    send: 'Enviar por WhatsApp',
+    pick: 'Elige una opción arriba',
+    options: {
+      noise: { label: 'Mi auto está haciendo ruido', msg: '¡Hola, TOP ONE Car Service! Mi auto está haciendo un ruido extraño y me gustaría que lo revisen.' },
+      vibration: { label: 'Mi auto está vibrando', msg: '¡Hola, TOP ONE Car Service! Mi auto vibra al manejar y me gustaría que lo revisen.' },
+      warning: { label: 'Se encendió una luz en el tablero', msg: '¡Hola, TOP ONE Car Service! Se encendió una luz de advertencia en el tablero y me gustaría un diagnóstico.' },
+      ac: { label: 'El aire acondicionado no enfría', msg: '¡Hola, TOP ONE Car Service! El aire acondicionado de mi auto no enfría y me gustaría que lo revisen.' },
+      brakes: { label: 'Tengo problemas con los frenos', msg: '¡Hola, TOP ONE Car Service! Tengo problemas con los frenos de mi auto y me gustaría que los revisen.' },
+      service: { label: 'Necesito un mantenimiento', msg: '¡Hola, TOP ONE Car Service! Me gustaría agendar un mantenimiento para mi auto.' },
+      other: { label: 'Otro problema', msg: '¡Hola, TOP ONE Car Service! Tengo un problema con mi auto y me gustaría ayuda. Esto es lo que pasa:' },
     },
   },
   beforeAfter: {

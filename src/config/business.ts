@@ -45,6 +45,10 @@ export interface Service {
   icon: ServiceIconName;
   /** Set to false to hide a service without deleting it. */
   enabled: boolean;
+  /** Photo for the services grid (path under /public, ~800×600 WebP). Empty → icon tile. */
+  image?: string;
+  /** true while the photo is an AI/stock illustration, not the shop's own work (shows an "illustrative photo" note). */
+  imageIsDemo?: boolean;
   /** Optional override for custom services not present in the translation files. */
   label?: Partial<Record<Locale, string>>;
 }
@@ -190,22 +194,24 @@ export const business: BusinessConfig = {
 
   // ── Services — owner confirmed he does all car maintenance and has a detailing team (2026-12-13)
   servicesConfirmed: true,
+  // Photos: real stills from the owner's Instagram where available; the rest are AI-generated (Higgsfield,
+  // 2026-12-14) and flagged imageIsDemo until the owner sends real photos.
   services: [
-    { id: 'diagnostics', category: 'repair', icon: 'diagnostics', enabled: true },
-    { id: 'brakes', category: 'repair', icon: 'brakes', enabled: true },
-    { id: 'oil', category: 'repair', icon: 'oil', enabled: true },
-    { id: 'suspension', category: 'repair', icon: 'suspension', enabled: true },
-    { id: 'electrical', category: 'repair', icon: 'electrical', enabled: true },
-    { id: 'ac', category: 'repair', icon: 'ac', enabled: true }, // on the official flyer
-    { id: 'tires', category: 'repair', icon: 'tires', enabled: true }, // on the official flyer (tires, balancing)
-    { id: 'injection', category: 'repair', icon: 'injection', enabled: true }, // on the official flyer (injeção eletrônica)
-    { id: 'general', category: 'repair', icon: 'repair', enabled: true },
-    { id: 'exterior', category: 'detailing', icon: 'exterior', enabled: true },
-    { id: 'interior', category: 'detailing', icon: 'interior', enabled: true },
-    { id: 'deepclean', category: 'detailing', icon: 'deepclean', enabled: true },
-    { id: 'polish', category: 'detailing', icon: 'polish', enabled: true },
-    { id: 'protection', category: 'detailing', icon: 'protection', enabled: true },
-    { id: 'restoration', category: 'detailing', icon: 'restore', enabled: true },
+    { id: 'diagnostics', category: 'repair', icon: 'diagnostics', enabled: true, image: '/images/instagram/mechanic-engine.webp' },
+    { id: 'brakes', category: 'repair', icon: 'brakes', enabled: true, image: '/images/instagram/brakes.webp' },
+    { id: 'oil', category: 'repair', icon: 'oil', enabled: true, image: '/images/instagram/mechanic-oil.webp' },
+    { id: 'suspension', category: 'repair', icon: 'suspension', enabled: true, image: '/images/services/suspension.webp', imageIsDemo: true },
+    { id: 'electrical', category: 'repair', icon: 'electrical', enabled: true, image: '/images/instagram/alternator.webp' },
+    { id: 'ac', category: 'repair', icon: 'ac', enabled: true, image: '/images/services/ac.webp', imageIsDemo: true }, // on the official flyer
+    { id: 'tires', category: 'repair', icon: 'tires', enabled: true, image: '/images/services/tires.webp', imageIsDemo: true }, // on the official flyer (tires, balancing)
+    { id: 'injection', category: 'repair', icon: 'injection', enabled: true, image: '/images/services/injection.webp', imageIsDemo: true }, // on the official flyer (injeção eletrônica)
+    { id: 'general', category: 'repair', icon: 'repair', enabled: true, image: '/images/instagram/engine-lift.webp' },
+    { id: 'exterior', category: 'detailing', icon: 'exterior', enabled: true, image: '/images/services/exterior.webp', imageIsDemo: true },
+    { id: 'interior', category: 'detailing', icon: 'interior', enabled: true, image: '/images/services/interior.webp', imageIsDemo: true },
+    { id: 'deepclean', category: 'detailing', icon: 'deepclean', enabled: true, image: '/images/services/deepclean.webp', imageIsDemo: true },
+    { id: 'polish', category: 'detailing', icon: 'polish', enabled: true, image: '/images/services/polish.webp', imageIsDemo: true },
+    { id: 'protection', category: 'detailing', icon: 'protection', enabled: true, image: '/images/services/protection.webp', imageIsDemo: true },
+    { id: 'restoration', category: 'detailing', icon: 'restore', enabled: true, image: '/images/services/restoration.webp', imageIsDemo: true },
   ],
 
   // ── Reviews — NEVER invent. Paste real published reviews only. ──────────────

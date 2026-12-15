@@ -3,8 +3,7 @@ import { ChevronsLeftRight, Info } from 'lucide-react';
 import { business } from '../../config/business';
 import { useI18n } from '../../i18n';
 import { PaintPanelArt } from '../art/PaintPanelArt';
-import { Reveal } from '../ui/Reveal';
-import { DetailingServices } from './Services';
+import { CategoryHeader, ServiceGrid } from './Services';
 
 function BeforeAfterSlider() {
   const { t } = useI18n();
@@ -100,23 +99,14 @@ function BeforeAfterSlider() {
 export function Detailing() {
   const { t } = useI18n();
   return (
-    <section id="detailing" aria-labelledby="cat-detailing" className="pb-20 sm:pb-28">
-      <DetailingServices />
-      <div className="container-x mt-20 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14">
-        <Reveal>
-          <div className="flex gap-4">
-            <span aria-hidden="true" className="mt-1 w-1 shrink-0 -skew-x-12 rounded bg-accent" />
-            <div>
-              <h3 className="display text-5xl sm:text-6xl">
-                <span className="metal-text pr-1">{t.beforeAfter.heading}</span>
-              </h3>
-              <p className="mt-4 max-w-sm text-lg text-silver">{t.beforeAfter.sub}</p>
-            </div>
-          </div>
-        </Reveal>
-        <Reveal delay={0.1}>
+    <section id="detailing" aria-labelledby="cat-detailing" className="pb-16 sm:pb-24">
+      <div className="container-x">
+        <CategoryHeader id="cat-detailing" title={t.services.detailingTitle} text={t.services.detailingText} />
+        {/* Before/after first: the transformation sells the service, then the photo grid. */}
+        <div className="mx-auto mb-6 max-w-4xl sm:mb-8">
           <BeforeAfterSlider />
-        </Reveal>
+        </div>
+        <ServiceGrid category="detailing" />
       </div>
     </section>
   );

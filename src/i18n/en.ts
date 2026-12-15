@@ -50,6 +50,11 @@ const en = {
     requestQuote: 'Request a quote',
     quoteFor: 'Get a quote for {service}',
     unconfirmed: 'Service list pending owner confirmation',
+    showAll: 'See all services',
+    showLess: 'Show fewer services',
+    close: 'Close',
+    viewDetails: 'View details: {service}',
+    photoNote: 'Illustrative photo',
     items: {
       diagnostics: { name: 'Diagnostics', desc: 'Scan and inspection to find the real cause of the problem.' },
       brakes: { name: 'Brakes', desc: 'Pads, discs and brake system checks for safe stopping.' },
@@ -67,6 +72,21 @@ const en = {
       protection: { name: 'Paint Protection', desc: 'Sealants and coatings that protect the finish.' },
       restoration: { name: 'Restoration', desc: 'Revive faded paint, headlights and trim.' },
     } as Record<string, { name: string; desc: string }>,
+  },
+  diagnosis: {
+    heading: 'What’s going on with your car?',
+    sub: 'Pick what you’re noticing and send it to us on WhatsApp.',
+    send: 'Send on WhatsApp',
+    pick: 'Choose an option above',
+    options: {
+      noise: { label: 'My car is making a noise', msg: 'Hello TOP ONE Car Service! My car is making a strange noise and I’d like to have it checked.' },
+      vibration: { label: 'My car is vibrating', msg: 'Hello TOP ONE Car Service! My car is vibrating while driving and I’d like to have it checked.' },
+      warning: { label: 'A dashboard light came on', msg: 'Hello TOP ONE Car Service! A warning light came on in my dashboard and I’d like a diagnostic.' },
+      ac: { label: 'The A/C isn’t cooling', msg: 'Hello TOP ONE Car Service! My car’s A/C isn’t cooling and I’d like to have it checked.' },
+      brakes: { label: 'I have a brake problem', msg: 'Hello TOP ONE Car Service! I’m having a problem with my brakes and I’d like to have them checked.' },
+      service: { label: 'I need a maintenance service', msg: 'Hello TOP ONE Car Service! I’d like to schedule a maintenance service for my car.' },
+      other: { label: 'Another problem', msg: 'Hello TOP ONE Car Service! I’m having a problem with my car and I’d like some help. Here’s what is happening:' },
+    },
   },
   beforeAfter: {
     heading: 'Detailing Results',
