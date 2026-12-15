@@ -44,4 +44,19 @@ for (const locale of ['en', 'pt', 'es']) {
 writeFileSync(resolve(dist, 'robots.txt'), ssr.buildRobots());
 const sitemap = ssr.buildSitemap();
 if (sitemap) writeFileSync(resolve(dist, 'sitemap.xml'), sitemap);
+// Same security headers for Cloudflare (dist/_headers), generated from vercel.json so the two never differ.
+// Vercel adds HSTS by itself; Cloudflare needs it here.
+const { headers: rules } = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8'));
+const toPaths = (source) => {
+  const group = /^\/\(([\w.|-]+)\)$/.exec(source);
+  const paths = group ? group[1].split('|').map((f) => `/${f}`) : [source.replace(/\(\.\*\)$/, '*')];
+  if (paths.some((x) => /[()|]/.test(x))) throw new Error(`prerender: cannot convert header rule "${source}" for Cloudflare`);
+  return paths;
+};
+const blocks = rules.flatMap(({ source, headers }) => {
+  const list = source === '/(.*)' ? [...headers, { key: 'Strict-Transport-Security', value: 'max-age=63072000' }] : headers;
+  return toPaths(source).map((path) => [path, ...list.map((h) => `  ${h.key}: ${h.value}`)].join('\n'));
+});
+writeFileSync(resolve(dist, '_headers'), `${blocks.join('\n\n')}\n`);
+
 rmSync(serverDir, { recursive: true, force: true });

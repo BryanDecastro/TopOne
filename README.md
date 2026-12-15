@@ -106,7 +106,15 @@ src/
 3. Framework preset **Vite** (build `npm run build`, output `dist`). Deploy.
 4. Add your domain under **Settings → Domains**, then set `siteUrl` in the config and redeploy.
 
+### Cloudflare Pages (chosen for the handover, in the client's own account)
+1. Cloudflare → **Workers & Pages → Create → Pages → Connect to Git** → select the repo.
+2. Build command `npm run build`, output directory `dist`.
+3. Test on the `*.pages.dev` address, then add the domain under **Custom domains**.
+4. Security headers need no setup: the build writes `dist/_headers` from `vercel.json`. Edit headers only in `vercel.json`.
+
 ### Hostinger (shared hosting / hPanel)
+> Hostinger ignores both `vercel.json` and `_headers`: recreate the security headers in `.htaccess` before going live.
+
 1. Run `npm run build` locally.
 2. hPanel → **Websites → File Manager** → open `public_html` (delete the default `default.php` if present).
 3. Upload the **contents** of `dist/` (not the folder itself) — `index.html` must sit directly in `public_html`.
